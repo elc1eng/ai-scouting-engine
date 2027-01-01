@@ -8,10 +8,33 @@ AI Striker Synergy & Scouting Engine — Profesyonel Karar Destek Arayüzü.
 from __future__ import annotations
 
 import html
+import sys
+import types
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+
+# Dosyalar GitHub'a alt klasörsüz (düz) yüklendiyse `src.*` importlarının da çalışmasını sağla
+_APP_DIR = Path(__file__).resolve().parent
+if not (_APP_DIR / "src").is_dir() and (_APP_DIR / "data_loader.py").is_file():
+    if str(_APP_DIR) not in sys.path:
+        sys.path.insert(0, str(_APP_DIR))
+    _src_pkg = types.ModuleType("src")
+    _src_pkg.__path__ = [str(_APP_DIR)]
+    sys.modules["src"] = _src_pkg
+
+import src.data_loader as _dl
+import src.fetch_live_api as _fla
+
+# Düz klasör yüklemesinde `strikers.csv` ve `last_updated.json` kök dizindeyse otomatik bul
+if not _dl.DEFAULT_STRIKERS_CSV.exists() and (_APP_DIR / "strikers.csv").exists():
+    _dl.DEFAULT_STRIKERS_CSV = _APP_DIR / "strikers.csv"
+    _fla.OUTPUT_CSV = _APP_DIR / "strikers.csv"
+if not _fla.METADATA_JSON.exists() and (_APP_DIR / "last_updated.json").exists():
+    _fla.METADATA_JSON = _APP_DIR / "last_updated.json"
 
 from src.data_loader import DEFAULT_STRIKERS_CSV, load_data
 from src.export_utils import build_executive_scout_brief_html, build_shortlist_csv_bytes
