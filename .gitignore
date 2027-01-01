@@ -1,0 +1,14 @@
+# Gizli API anahtarı — ASLA GitHub'a yüklenmez!
+.env
+
+# Python önbellekleri
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Büyük ham Transfermarkt önbellek dosyaları (gerektiğinde otomatik indirilir)
+data/raw/tm_player_profiles.csv
+data/raw/tm_latest_market_value.csv
+data/raw/tm_market_values_2026_11.csv
+data/raw/transfermarkt_players.csv.gz
