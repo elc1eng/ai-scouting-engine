@@ -779,7 +779,7 @@ span[data-baseweb="tag"] * {
 """
 
 # Eski ve yeni Streamlit sürümleriyle tam uyumluluk yardımcıları
-_CACHE_DECORATOR = getattr(st, "cache_data", st.cache)
+_CACHE_DECORATOR = st.cache_data if hasattr(st, "cache_data") else getattr(st, "cache")
 
 
 def _clear_cache() -> None:
