@@ -772,8 +772,93 @@ span[data-baseweb="tag"] * {
 .risk-high { background: rgba(255, 69, 58, 0.18); color: #FCA5A5; border: 1px solid rgba(255, 69, 58, 0.40); }
 
 @media (max-width: 900px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1.2rem !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-bottom: 2rem !important;
+    }
+    .hero-banner {
+        border-radius: 20px;
+        padding: 18px 16px;
+        margin-bottom: 14px;
+    }
+    .hero-title {
+        font-size: 1.32rem;
+    }
+    .hero-subtitle {
+        font-size: 0.82rem;
+    }
+    .hero-watermark {
+        font-size: 3.4rem;
+        bottom: -10px;
+        right: 4px;
+    }
+    .pill {
+        font-size: 0.68rem;
+        padding: 4px 10px;
+    }
+    .kpi-card {
+        border-radius: 18px;
+        padding: 14px 14px;
+    }
+    .kpi-label {
+        font-size: 0.62rem;
+    }
+    .kpi-value {
+        font-size: 1.22rem;
+    }
+    .kpi-delta {
+        font-size: 0.70rem;
+    }
+    .section-header {
+        font-size: 1.08rem;
+        margin: 14px 0 8px 0;
+    }
+    .bento-table-wrap {
+        border-radius: 18px;
+        padding: 6px 10px 10px 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .bento-table {
+        font-size: 0.76rem;
+    }
+    .bento-table thead th {
+        padding: 10px 7px;
+        font-size: 0.60rem;
+    }
+    .bento-table tbody td {
+        padding: 9px 7px;
+    }
+    .avatar-sm {
+        width: 30px;
+        height: 30px;
+    }
+    .scout-card {
+        border-radius: 20px;
+        padding: 16px 16px;
+        font-size: 0.85rem;
+    }
+    .avatar-lg {
+        width: 52px;
+        height: 52px;
+    }
+    .stat-tile {
+        border-radius: 14px;
+        padding: 10px 8px;
+    }
+    .stat-tile-val {
+        font-size: 1.06rem;
+    }
+    .ruler-box {
+        border-radius: 14px;
+        padding: 12px 12px;
+    }
 }
 </style>
 """
@@ -1614,7 +1699,7 @@ def main() -> None:
     # --- KALİTE VS. UYUM KARŞILAŞTIRMA GRAFİĞİ ---
     st.markdown('<div class="section-header">📊 Bireysel Kalite vs. Çiftli Uyum Haritası</div>', unsafe_allow_html=True)
     scatter_fig = build_quality_vs_synergy_chart(filtered_df, top5_names)
-    st.plotly_chart(scatter_fig, use_container_width=True)
+    st.plotly_chart(scatter_fig, use_container_width=True, config={"displayModeBar": False})
 
     # --- SEÇİLEN OYUNCU İÇİN OTOMATİK SCOUT ÖZETİ KARTI ---
     st.markdown('<div class="section-header">📝 Otomatik Scout Özeti &amp; Performans Profili</div>', unsafe_allow_html=True)
@@ -1652,7 +1737,7 @@ def main() -> None:
 
     with right_col:
         radar_fig = build_player_radar_chart(selected_player)
-        st.plotly_chart(radar_fig, use_container_width=True)
+        st.plotly_chart(radar_fig, use_container_width=True, config={"displayModeBar": False})
 
         # Yatay tick-mark ilerleme cetveli (Final Skor + Çiftli Uyum)
         final_pct = min(100.0, max(0.0, float(selected_player["final_score"])))
@@ -1726,7 +1811,7 @@ def main() -> None:
         cmp_left, cmp_right = st.columns([1.05, 1.35])
         with cmp_left:
             cmp_radar = build_comparison_radar_chart(compare_df)
-            st.plotly_chart(cmp_radar, use_container_width=True)
+            st.plotly_chart(cmp_radar, use_container_width=True, config={"displayModeBar": False})
 
         with cmp_right:
             # Yan yana kıyaslama tablosunu da koyu glassmorphic bento tablo olarak render et
