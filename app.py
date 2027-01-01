@@ -10,6 +10,7 @@ from __future__ import annotations
 import html
 import sys
 import types
+import unicodedata
 from pathlib import Path
 
 import pandas as pd
@@ -1153,13 +1154,27 @@ def _infer_key_player_profile(player_row: pd.Series) -> str:
     return "Çizgiye İnen & Orta Kesen Kanat"
 
 
+def _fold_tr(text: object) -> str:
+    """Türkçe harf ve aksanları normalize eder ('cengiz under' == 'C. Ünder', 'sesko' == 'Šeško')."""
+    s = str(text or "").strip()
+    s = (
+        s.replace("İ", "i").replace("I", "i").replace("ı", "i")
+        .replace("Ş", "s").replace("ş", "s")
+        .replace("Ğ", "g").replace("ğ", "g")
+        .replace("Ü", "u").replace("ü", "u")
+        .replace("Ö", "o").replace("ö", "o")
+        .replace("Ç", "c").replace("ç", "c")
+    )
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+
+
 def _matches_search(df: pd.DataFrame, query: str) -> pd.Series:
-    """'Nico Paz' yazıldığında 'N. Paz' gibi kısaltılmış isimleri de eşleştiren akıllı arama."""
-    q = query.strip().lower()
+    """'Nico Paz' veya 'cengiz under' yazıldığında 'N. Paz' / 'C. Ünder' ile eşleşen akıllı arama."""
+    q = _fold_tr(query)
     if not q:
         return pd.Series(True, index=df.index)
-    name_low = df["name"].astype(str).str.lower()
-    club_low = df["club"].astype(str).str.lower()
+    name_low = df["name"].map(_fold_tr)
+    club_low = df["club"].map(_fold_tr)
     direct = name_low.str.contains(q, regex=False, na=False) | club_low.str.contains(q, regex=False, na=False)
     if direct.any():
         return direct
