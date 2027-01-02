@@ -241,26 +241,32 @@ textarea::placeholder {
     opacity: 1 !important;
 }
 
-/* Selectbox dış çerçeve — Streamlit 1.12 ve 1.50+ (Cloud) için yüksek öncelikli koyu zemin */
-div[data-testid="stAppViewContainer"] div[data-baseweb="select"] > div,
-section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
+/* Selectbox tüm iç katmanları — Streamlit Cloud 1.50+ açık tema override'ı */
+div[data-baseweb="select"],
 div[data-baseweb="select"] > div,
+div[data-baseweb="select"] > div > div,
+div[data-baseweb="select"] [class*="st-"],
 div[data-baseweb="base-input"],
+div[data-baseweb="base-input"] > div,
 div[data-baseweb="base-input"] > input {
     background-color: #181C23 !important;
+    background: #181C23 !important;
     border-color: #282E3A !important;
-    border-radius: 10px !important;
     color: #F5F7FA !important;
+    -webkit-text-fill-color: #F5F7FA !important;
     caret-color: #3B82F6 !important;
-    font-size: 0.88rem !important;
+}
+
+div[data-baseweb="select"] > div {
+    border: 1px solid #282E3A !important;
+    border-radius: 10px !important;
     min-height: 40px !important;
     align-items: center !important;
 }
 
 /* Selectbox içindeki dahili arama input'unda çerçeve/yükseklik taşmasını sıfırla */
-div[data-testid="stAppViewContainer"] div[data-baseweb="select"] input,
-section[data-testid="stSidebar"] div[data-baseweb="select"] input,
 div[data-baseweb="select"] input {
+    background: transparent !important;
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -269,13 +275,14 @@ div[data-baseweb="select"] input {
     padding: 0 !important;
     margin: 0 !important;
     color: #F5F7FA !important;
+    -webkit-text-fill-color: #F5F7FA !important;
     caret-color: #3B82F6 !important;
 }
 
 div[data-baseweb="select"] span,
-div[data-baseweb="select"] div,
 div[data-baseweb="select"] svg {
     color: #F5F7FA !important;
+    -webkit-text-fill-color: #F5F7FA !important;
     fill: #A6AEBC !important;
 }
 
@@ -1164,29 +1171,22 @@ def main() -> None:
                 options=profiles,
                 index=0,
             )
-            matching_kps = key_players_df[key_players_df["profile"] == selected_profile]
-            if not matching_kps.empty:
-                kp_options = ["Genel Profil (Oyuncu Seçmeden)"] + matching_kps["name"].tolist()
-                chosen_kp = st.selectbox(
-                    "Referans Profil Örneği",
-                    options=kp_options,
-                    index=1 if len(kp_options) > 1 else 0,
-                )
-                if chosen_kp != "Genel Profil (Oyuncu Seçmeden)":
-                    selected_kp_name = chosen_kp
-                    kp_row = matching_kps[matching_kps["name"] == chosen_kp].iloc[0]
-                    st.markdown(
-                        f"""
-                        <div class="kp-card">
-                            <div class="kp-name">{html.escape(str(kp_row['name']))}</div>
-                            <div class="kp-club">{html.escape(str(kp_row['position']))}</div>
-                            <div style="font-size:0.78rem; color:#52514c; margin-top:8px; line-height:1.45;">
-                                {html.escape(str(kp_row['tactical_note']))}
-                            </div>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
+            p_cfg = KEY_PLAYER_PROFILES[selected_profile]
+            _render_html(
+                f"""
+                <div class="kp-card">
+                    <div class="kp-name">{html.escape(selected_profile)}</div>
+                    <div class="kp-club" style="margin-top:6px; line-height:1.45;">
+                        {html.escape(str(p_cfg['short_desc']))}
+                    </div>
+                    <div class="kp-role">Ödüllendirilen: {html.escape(str(p_cfg['ideal_archetype']))}</div>
+                    <div class="kp-club" style="margin-top:8px;">
+                        Cezalandırılan: <strong style="color:#F87171;">{html.escape(str(p_cfg['avoid_archetype']))}</strong>
+                    </div>
+                </div>
+                """,
+                container=st,
+            )
 
     # --- SEKME 2: ADAY FİLTRELERİ ---
     with tab_filters:
