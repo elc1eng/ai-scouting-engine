@@ -241,19 +241,26 @@ textarea::placeholder {
     opacity: 1 !important;
 }
 
-/* Selectbox dış çerçeve — temiz, boşluksuz, tek satır hizalı */
-.stApp [data-baseweb="select"] > div {
-    background-color: var(--bg-surface) !important;
-    border: 1px solid var(--border-subtle) !important;
+/* Selectbox dış çerçeve — Streamlit 1.12 ve 1.50+ (Cloud) için yüksek öncelikli koyu zemin */
+div[data-testid="stAppViewContainer"] div[data-baseweb="select"] > div,
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div,
+div[data-baseweb="select"] > div,
+div[data-baseweb="base-input"],
+div[data-baseweb="base-input"] > input {
+    background-color: #181C23 !important;
+    border-color: #282E3A !important;
     border-radius: 10px !important;
-    color: var(--text-primary) !important;
+    color: #F5F7FA !important;
+    caret-color: #3B82F6 !important;
     font-size: 0.88rem !important;
     min-height: 40px !important;
     align-items: center !important;
 }
 
 /* Selectbox içindeki dahili arama input'unda çerçeve/yükseklik taşmasını sıfırla */
-.stApp [data-baseweb="select"] input {
+div[data-testid="stAppViewContainer"] div[data-baseweb="select"] input,
+section[data-testid="stSidebar"] div[data-baseweb="select"] input,
+div[data-baseweb="select"] input {
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -261,14 +268,15 @@ textarea::placeholder {
     height: auto !important;
     padding: 0 !important;
     margin: 0 !important;
-    color: var(--text-primary) !important;
+    color: #F5F7FA !important;
+    caret-color: #3B82F6 !important;
 }
 
-[data-baseweb="select"] span,
-[data-baseweb="select"] div,
-[data-baseweb="select"] svg {
-    color: var(--text-primary) !important;
-    fill: var(--text-secondary) !important;
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] div,
+div[data-baseweb="select"] svg {
+    color: #F5F7FA !important;
+    fill: #A6AEBC !important;
 }
 
 [data-baseweb="popover"],
