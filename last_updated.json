@@ -1,6 +1,6 @@
 {
   "source": "API-Football v3 (Canlı)",
-  "updated_at": "2027-01-01 22:38",
+  "updated_at": "2027-01-02 12:06",
   "seasons": [
     "2025-26"
   ],
@@ -11,5 +11,5 @@
     "Serie A",
     "Süper Lig"
   ],
-  "player_count": 422
+  "player_count": 706
 }

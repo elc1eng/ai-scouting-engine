@@ -63,213 +63,287 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Risk renk paleti (Futuristic Athletic Bento)
+# UI/UX Pro Max — Semantik & Erişilebilir Renk Tokenları (WCAG AA >= 4.5:1)
 RISK_COLOR_MAP = {
-    "Düşük": "#0A66FF",
-    "Orta": "#7C65C2",
-    "Yüksek": "#FF453A",
+    "Düşük": "#34D399",
+    "Orta": "#FBBF24",
+    "Yüksek": "#F87171",
 }
 
-# Futuristic Athletic Dark Bento-Grid Theme
-# Canvas: #0A0A0C | Cards: #141923 (24-28px radius) | Hairline: #2A2A2E | Cobalt: #0A66FF | Indigo/Violet: #5C4B99 / #7C65C2
 CUSTOM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-canvas: #111317;
+    --bg-sidebar: #15181F;
+    --bg-surface: #181C23;
+    --bg-elevated: #20252F;
+    --border-subtle: #282E3A;
+    --border-focus: #3B82F6;
+    --text-primary: #F5F7FA;
+    --text-secondary: #A6AEBC;
+    --accent: #3B82F6;
+    --accent-hover: #2563EB;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --success: #34D399;
+    --warning: #FBBF24;
+    --danger: #F87171;
+}
 
 html, body, [class*="css"] {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
     font-variant-numeric: tabular-nums;
-    color: #FFFFFF;
+    color: var(--text-primary);
 }
 
 .stApp {
-    background-color: #0A0A0C;
-    color: #FFFFFF;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
 }
 
-/* Sidebar — Obsidian Glass */
+/* Sidebar */
 section[data-testid="stSidebar"] {
-    background-color: #0F1116;
-    border-right: 1px solid #2A2A2E;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-subtle);
 }
 
 section[data-testid="stSidebar"] * {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #FFFFFF;
+    color: var(--text-primary);
 }
 
 .sb-brand {
-    background: linear-gradient(145deg, #141923 0%, #101218 100%);
-    border: 1px solid #2A2A2E;
-    border-radius: 20px;
-    padding: 16px 18px;
-    margin-bottom: 14px;
+    padding: 4px 2px 14px 2px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 16px;
 }
 
 .sb-eyebrow {
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #7C65C2 !important;
+    color: #93C5FD !important;
 }
 
 .sb-title {
-    font-family: 'Syne', 'Space Grotesk', sans-serif !important;
-    font-size: 1.32rem;
-    font-weight: 800;
-    color: #FFFFFF !important;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary) !important;
     letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-top: 4px;
+    margin-top: 2px;
 }
 
 .sb-meta {
-    font-size: 0.70rem;
-    color: #8E8E93 !important;
+    font-size: 0.78rem;
+    color: var(--text-secondary) !important;
     margin-top: 6px;
+    line-height: 1.4;
 }
 
-/* Sidebar pill tabs */
-section[data-testid="stSidebar"] .stTabs [data-baseweb="tab-list"] {
-    gap: 4px;
-    background-color: #141923;
-    padding: 4px;
-    border-radius: 999px;
-    border: 1px solid #2A2A2E;
-    margin-bottom: 14px;
+/* Erişilebilir Sekmeler (Min 44px dokunma hedefi + 150ms yumuşak geçiş) */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+    background-color: var(--bg-surface);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 18px;
 }
 
-section[data-testid="stSidebar"] .stTabs [data-baseweb="tab"] {
+.stTabs [data-baseweb="tab"] {
     flex: 1;
+    min-height: 40px;
     justify-content: center;
     background-color: transparent;
-    border-radius: 999px;
-    padding: 7px 8px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: #8E8E93 !important;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary) !important;
     border: none !important;
+    transition: background-color 150ms ease, color 150ms ease;
 }
 
-section[data-testid="stSidebar"] .stTabs [aria-selected="true"] {
-    background-color: #0A66FF !important;
-    color: #FFFFFF !important;
+.stTabs [aria-selected="true"] {
+    background-color: var(--bg-elevated) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600;
 }
 
-section[data-testid="stSidebar"] .stTabs [data-baseweb="tab-highlight"] {
+.stTabs [data-baseweb="tab-highlight"] {
     display: none;
 }
 
-section[data-testid="stSidebar"] label {
-    font-size: 0.72rem !important;
-    font-weight: 600 !important;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #8E8E93 !important;
+/* Üst çubuk ve Sidebar gizle/aç (X / >) butonları — her Streamlit sürümünde net görünür */
+header[data-testid="stHeader"] {
+    background-color: var(--bg-canvas) !important;
 }
 
-section[data-testid="stSidebar"] input,
-section[data-testid="stSidebar"] [data-baseweb="select"] > div,
-.stApp input,
-.stApp [data-baseweb="select"] > div {
-    background-color: #141923 !important;
-    border: 1px solid #2A2A2E !important;
-    border-radius: 14px !important;
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapsedControl"],
+div[data-testid="collapsedControl"] button,
+header[data-testid="stHeader"] button {
+    background-color: var(--bg-elevated) !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: 8px !important;
+    color: var(--text-primary) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] svg,
+header[data-testid="stHeader"] button svg,
+section[data-testid="stSidebar"] button[kind="header"] svg,
+section[data-testid="stSidebar"] button[kind="icon"] svg {
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
     color: #FFFFFF !important;
-    font-size: 0.84rem !important;
 }
 
-/* Selectbox seçili değer metni ve açılır menü (popover) kontrast düzeltmesi */
+section[data-testid="stSidebar"] button[kind="header"],
+section[data-testid="stSidebar"] button[kind="icon"] {
+    background-color: var(--bg-elevated) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 8px !important;
+    color: #FFFFFF !important;
+}
+
+/* Form etiketleri (>= 12px, >= 4.5:1 kontrast) */
+section[data-testid="stSidebar"] label,
+.stApp label {
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    margin-bottom: 4px;
+}
+
+/* Text / Number inputlar (selectbox içindeki gizli input'u etkilemeden!) */
+.stTextInput input,
+.stNumberInput input {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
+    font-size: 0.88rem !important;
+    padding: 8px 12px !important;
+    min-height: 40px;
+}
+
+/* Placeholder (gömülü ipucu metni) okunabilirliği */
+input::placeholder,
+textarea::placeholder {
+    color: #8E98A8 !important;
+    opacity: 1 !important;
+}
+
+/* Selectbox dış çerçeve — temiz, boşluksuz, tek satır hizalı */
+.stApp [data-baseweb="select"] > div {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
+    font-size: 0.88rem !important;
+    min-height: 40px !important;
+    align-items: center !important;
+}
+
+/* Selectbox içindeki dahili arama input'unda çerçeve/yükseklik taşmasını sıfırla */
+.stApp [data-baseweb="select"] input {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: var(--text-primary) !important;
+}
+
 [data-baseweb="select"] span,
 [data-baseweb="select"] div,
-[data-baseweb="select"] input,
 [data-baseweb="select"] svg {
-    color: #FFFFFF !important;
-    fill: #8E8E93 !important;
+    color: var(--text-primary) !important;
+    fill: var(--text-secondary) !important;
 }
 
 [data-baseweb="popover"],
 [data-baseweb="popover"] > div,
 ul[role="listbox"],
 div[role="listbox"] {
-    background-color: #141923 !important;
-    border: 1px solid #2A2A2E !important;
-    border-radius: 14px !important;
-    color: #FFFFFF !important;
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
 }
 
 li[role="option"],
 div[role="option"] {
-    background-color: #141923 !important;
-    color: #FFFFFF !important;
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    min-height: 38px;
 }
 
 li[role="option"]:hover,
 div[role="option"]:hover,
 li[role="option"][aria-selected="true"],
 div[role="option"][aria-selected="true"] {
-    background-color: #0A66FF !important;
+    background-color: var(--accent-hover) !important;
     color: #FFFFFF !important;
 }
 
-/* Ana ekran etiketleri */
-.stApp label {
-    color: #8E8E93 !important;
-    font-size: 0.74rem !important;
-    font-weight: 600 !important;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-/* Multiselect pills — Royal Indigo */
 span[data-baseweb="tag"] {
-    background-color: #5C4B99 !important;
-    color: #FFFFFF !important;
-    border-radius: 999px !important;
-    font-size: 0.72rem !important;
-    font-weight: 600 !important;
+    background-color: var(--bg-elevated) !important;
+    border: 1px solid #384152 !important;
+    color: var(--text-primary) !important;
+    border-radius: 6px !important;
+    font-size: 0.78rem !important;
 }
 
 span[data-baseweb="tag"] * {
-    color: #FFFFFF !important;
+    color: var(--text-primary) !important;
 }
 
-/* Sidebar Selected Key Player Bento Card */
+/* Sidebar seçili kilit oyuncu kartı */
 .kp-card {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(155deg, #171D2B 0%, #12151E 100%);
-    border: 1px solid #2A2A2E;
-    border-radius: 22px;
-    padding: 16px 18px;
-    margin: 12px 0 8px 0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0 10px 0;
+}
+
+.kp-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .kp-name {
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #FFFFFF !important;
-    line-height: 1.2;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary) !important;
 }
 
 .kp-club {
-    font-size: 0.74rem;
-    color: #8E8E93 !important;
-    margin-top: 3px;
+    font-size: 0.78rem;
+    color: var(--text-secondary) !important;
+    margin-top: 2px;
 }
 
 .kp-role {
     display: inline-block;
     margin-top: 10px;
     padding: 4px 10px;
-    background-color: rgba(124, 101, 194, 0.20);
-    color: #C4B5FD !important;
-    border: 1px solid rgba(124, 101, 194, 0.45);
-    border-radius: 999px;
-    font-size: 0.70rem;
-    font-weight: 600;
+    background-color: var(--accent-soft);
+    color: #93C5FD !important;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 500;
 }
 
 .kp-metrics {
@@ -277,49 +351,30 @@ span[data-baseweb="tag"] * {
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid #2A2A2E;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
     text-align: center;
 }
 
 .kp-metrics span {
     display: block;
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #8E8E93 !important;
+    font-size: 0.72rem;
+    color: var(--text-secondary) !important;
 }
 
 .kp-metrics strong {
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-size: 0.88rem;
-    color: #FFFFFF !important;
-    font-weight: 700;
+    font-size: 0.90rem;
+    color: var(--text-primary) !important;
+    font-weight: 600;
 }
 
-/* HERO BENTO CARD with Oversized Faint Watermark Typography */
+/* Minimalist Üst Başlık */
 .hero-banner {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, #141923 0%, #10131C 60%, #161526 100%);
-    border: 1px solid #2A2A2E;
-    border-radius: 28px;
-    padding: 28px 32px;
-    margin-bottom: 18px;
-}
-
-.hero-watermark {
-    position: absolute;
-    right: -10px;
-    bottom: -24px;
-    font-family: 'Syne', sans-serif;
-    font-size: 6.5rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    color: rgba(255, 255, 255, 0.035);
-    pointer-events: none;
-    user-select: none;
-    white-space: nowrap;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
 }
 
 .hero-top {
@@ -328,202 +383,161 @@ span[data-baseweb="tag"] * {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    position: relative;
-    z-index: 1;
 }
 
 .hero-title {
-    font-family: 'Syne', 'Space Grotesk', sans-serif;
-    font-size: 1.90rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #FFFFFF;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
     margin: 0;
-    line-height: 1.1;
 }
 
 .hero-subtitle {
-    position: relative;
-    z-index: 1;
-    color: #8E8E93;
+    color: var(--text-secondary);
     font-size: 0.92rem;
-    margin-top: 8px;
+    margin-top: 6px;
     line-height: 1.55;
     max-width: 780px;
 }
 
 .pill-row {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 12px;
 }
 
 .pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    background-color: rgba(255, 255, 255, 0.06);
-    color: #FFFFFF;
-    border: 1px solid #2A2A2E;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
 }
 
 .pill-green {
-    background-color: #0A66FF;
-    color: #FFFFFF;
-    border-color: #0A66FF;
-}
-
-.pill-amber {
-    background-color: rgba(124, 101, 194, 0.22);
-    color: #D6CCFF;
-    border-color: rgba(124, 101, 194, 0.45);
+    background-color: var(--accent-soft);
+    color: #93C5FD;
+    border-color: rgba(59, 130, 246, 0.30);
 }
 
 .pill-slate {
-    background-color: rgba(20, 25, 35, 0.85);
-    color: #8E8E93;
-    border-color: #2A2A2E;
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border-subtle);
 }
 
-/* BENTO KPI GRID — Generously rounded 24px cards */
+/* KPI Grid — Sakin 4'lü şerit */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 18px;
 }
 
 .kpi-card {
-    background: linear-gradient(160deg, #141923 0%, #101218 100%);
-    border: 1px solid #2A2A2E;
-    border-radius: 24px;
-    padding: 20px 22px;
-}
-
-.kpi-card.green {
-    background: linear-gradient(150deg, #151F33 0%, #141923 100%);
-    border-color: rgba(10, 102, 255, 0.35);
-}
-
-.kpi-card.amber {
-    background: linear-gradient(150deg, #1B182C 0%, #141923 100%);
-    border-color: rgba(124, 101, 194, 0.38);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 16px 18px;
 }
 
 .kpi-label {
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.10em;
-    color: #8E8E93;
-    margin-bottom: 8px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
 }
 
 .kpi-value {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.62rem;
+    font-size: 1.32rem;
     font-weight: 700;
-    color: #FFFFFF;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1.2;
 }
 
 .kpi-delta {
     font-size: 0.78rem;
-    color: #7C65C2;
-    margin-top: 8px;
-    font-weight: 600;
+    color: #93C5FD;
+    margin-top: 6px;
+    font-weight: 500;
 }
 
 .kpi-delta.muted {
-    color: #8E8E93;
+    color: var(--text-secondary);
 }
 
-/* Section Headers — Wide Geometric Techno-Futuristic */
 .section-header {
-    font-family: 'Space Grotesk', 'Syne', sans-serif;
-    font-size: 1.24rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #FFFFFF;
-    margin: 20px 0 12px 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 14px 0 10px 0;
 }
 
-/* Scout Rapor Bento Card */
+/* Scout Rapor Kartı */
 .scout-card {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(160deg, #141923 0%, #101218 100%);
-    border: 1px solid #2A2A2E;
-    border-radius: 26px;
-    padding: 24px 26px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 22px 24px;
     line-height: 1.65;
-    color: #E5E5EA;
-    font-size: 0.92rem;
+    color: #DCE1EA;
+    font-size: 0.94rem;
 }
 
 .scout-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
     margin-top: 0;
-    color: #FFFFFF;
-    font-size: 1.32rem;
-    letter-spacing: -0.02em;
-    border-bottom: 1px solid #2A2A2E;
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 10px;
 }
 
-/* Horizontal Tick-Mark Progress Ruler */
+.scout-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* İlerleme çubuğu */
 .ruler-box {
-    background-color: #0E1118;
-    border: 1px solid #2A2A2E;
-    border-radius: 18px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
     padding: 14px 16px;
-    margin-top: 14px;
+    margin-top: 10px;
 }
 
 .ruler-top {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .ruler-label {
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.10em;
-    text-transform: uppercase;
-    color: #8E8E93;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-secondary);
 }
 
 .ruler-val {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #FFFFFF;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-primary);
 }
 
 .ruler-track {
-    position: relative;
-    height: 10px;
-    background: repeating-linear-gradient(
-        to right,
-        #2A2A2E 0px,
-        #2A2A2E 1px,
-        transparent 1px,
-        transparent 10px
-    );
-    background-color: #161B26;
+    height: 6px;
+    background-color: var(--bg-elevated);
     border-radius: 999px;
     overflow: hidden;
 }
@@ -531,10 +545,10 @@ span[data-baseweb="tag"] * {
 .ruler-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #0A66FF 0%, #7C65C2 100%);
+    background-color: var(--accent);
 }
 
-/* Per-90 Bento Sub-Cards */
+/* Per-90 ızgara */
 .stat-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -543,87 +557,81 @@ span[data-baseweb="tag"] * {
 }
 
 .stat-tile {
-    background-color: #141923;
-    border: 1px solid #2A2A2E;
-    border-radius: 18px;
-    padding: 14px 10px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 12px 10px;
     text-align: center;
 }
 
 .stat-tile-label {
-    font-size: 0.64rem;
-    font-weight: 700;
-    color: #8E8E93;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-secondary);
 }
 
 .stat-tile-val {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.24rem;
-    font-weight: 700;
-    color: #FFFFFF;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text-primary);
     margin-top: 4px;
 }
 
-.stat-tile-val.green { color: #0A66FF; }
-.stat-tile-val.amber { color: #7C65C2; }
+.stat-tile-val.green { color: var(--success); }
+.stat-tile-val.amber { color: var(--warning); }
 
-/* Primary Pill-Shaped Action Buttons — Electric Cobalt Blue (#0A66FF) */
+/* Erişilebilir Butonlar (min 44px yükseklik) */
 .stButton > button,
 .stDownloadButton > button {
-    background-color: #0A66FF !important;
+    min-height: 44px;
+    background-color: var(--accent-hover) !important;
     color: #FFFFFF !important;
     border: none !important;
-    border-radius: 999px !important;
-    font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+    border-radius: 10px !important;
     font-weight: 600 !important;
-    font-size: 0.84rem !important;
-    padding: 0.55rem 1.25rem !important;
-    transition: all 0.18s ease;
+    font-size: 0.88rem !important;
+    padding: 0.55rem 1.15rem !important;
+    transition: background-color 150ms ease;
 }
 
 .stButton > button:hover,
 .stDownloadButton > button:hover {
-    background-color: #257BFF !important;
-    box-shadow: 0 6px 20px rgba(10, 102, 255, 0.35);
+    background-color: #1D4ED8 !important;
 }
 
-/* Dark Glassmorphic Bento Table (beyaz st.dataframe yerine) */
+/* Sade Yüksek Kontrastlı Tablo */
 .bento-table-wrap {
-    background: rgba(20, 25, 35, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid #2A2A2E;
-    border-radius: 24px;
-    padding: 8px 14px 12px 14px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 6px 14px 10px 14px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     margin: 8px 0 18px 0;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
 }
 
 .bento-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.84rem;
-    color: #E5E5EA;
+    font-size: 0.875rem;
+    color: #DCE1EA;
 }
 
 .bento-table thead th {
     text-align: left;
-    font-size: 0.66rem;
-    font-weight: 700;
+    font-size: 0.74rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: #8E8E93;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
     padding: 13px 10px 11px 10px;
-    border-bottom: 1px solid #2A2A2E;
+    border-bottom: 1px solid var(--border-subtle);
     white-space: nowrap;
 }
 
 .bento-table tbody td {
     padding: 12px 10px;
-    border-bottom: 1px solid rgba(42, 42, 46, 0.65);
+    border-bottom: 1px solid #20252F;
     vertical-align: middle;
     white-space: nowrap;
 }
@@ -633,17 +641,11 @@ span[data-baseweb="tag"] * {
 }
 
 .bento-table tbody tr {
-    transition: background-color 0.15s ease;
+    transition: background-color 120ms ease;
 }
 
 .bento-table tbody tr:hover {
-    background-color: rgba(10, 102, 255, 0.10);
-}
-
-.tbl-rank {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    color: #8E8E93;
+    background-color: var(--bg-elevated);
 }
 
 .tbl-player-cell {
@@ -657,120 +659,58 @@ span[data-baseweb="tag"] * {
     height: 36px;
     border-radius: 50%;
     object-fit: cover;
-    background-color: #1F2432;
-    border: 1px solid #2A2A2E;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
     flex-shrink: 0;
 }
 
 .avatar-md {
-    width: 50px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     object-fit: cover;
-    background-color: #1F2432;
-    border: 2px solid #0A66FF;
+    background-color: var(--bg-elevated);
+    border: 1.5px solid var(--accent);
     flex-shrink: 0;
 }
 
 .avatar-lg {
-    width: 64px;
-    height: 64px;
+    width: 58px;
+    height: 58px;
     border-radius: 50%;
     object-fit: cover;
-    background-color: #1F2432;
-    border: 2px solid #7C65C2;
+    background-color: var(--bg-elevated);
+    border: 1.5px solid var(--accent);
     flex-shrink: 0;
 }
 
-.kp-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.scout-head {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #2A2A2E;
-}
-
-.tbl-player {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    color: #FFFFFF;
-    font-size: 0.90rem;
-}
-
-.tbl-sub {
-    display: block;
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    font-size: 0.72rem;
-    color: #8E8E93;
-    margin-top: 1px;
-}
-
-.tbl-num {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    color: #FFFFFF;
-}
-
-.tbl-muted {
-    color: #8E8E93;
-}
-
-.mini-bar-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 92px;
-}
-
-.mini-bar-track {
-    flex: 1;
-    height: 6px;
-    background-color: #1F2432;
-    border-radius: 999px;
-    overflow: hidden;
-}
-
-.mini-bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #5C4B99 0%, #7C65C2 100%);
-}
-
-.mini-bar-fill.cobalt {
-    background: linear-gradient(90deg, #0A66FF 0%, #5C4B99 100%);
-}
+.tbl-rank { font-weight: 600; color: var(--text-secondary); }
+.tbl-player { font-weight: 600; color: var(--text-primary); font-size: 0.90rem; }
+.tbl-sub { display: block; font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; }
+.tbl-num { font-weight: 500; color: var(--text-primary); }
+.tbl-muted { color: var(--text-secondary); }
 
 .final-badge {
     display: inline-block;
     padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(10, 102, 255, 0.18);
-    border: 1px solid rgba(10, 102, 255, 0.45);
-    color: #FFFFFF;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 0.82rem;
+    border-radius: 6px;
+    background-color: var(--accent-soft);
+    color: #93C5FD;
+    font-weight: 600;
+    font-size: 0.85rem;
 }
 
 .risk-pill {
     display: inline-block;
     padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 0.70rem;
-    font-weight: 600;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 500;
 }
 
-.risk-low { background: rgba(10, 102, 255, 0.18); color: #60A5FA; border: 1px solid rgba(10, 102, 255, 0.35); }
-.risk-mid { background: rgba(124, 101, 194, 0.22); color: #C4B5FD; border: 1px solid rgba(124, 101, 194, 0.42); }
-.risk-high { background: rgba(255, 69, 58, 0.18); color: #FCA5A5; border: 1px solid rgba(255, 69, 58, 0.40); }
+.risk-low { background: rgba(52, 211, 153, 0.14); color: #6EE7B7; }
+.risk-mid { background: rgba(251, 191, 36, 0.14); color: #FCD34D; }
+.risk-high { background: rgba(248, 113, 113, 0.14); color: #FCA5A5; }
 
 @media (max-width: 900px) {
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -779,87 +719,15 @@ span[data-baseweb="tag"] * {
 
 @media (max-width: 768px) {
     .block-container {
-        padding-top: 1.2rem !important;
-        padding-left: 0.75rem !important;
-        padding-right: 0.75rem !important;
-        padding-bottom: 2rem !important;
+        padding: 1rem 0.75rem 2rem 0.75rem !important;
     }
-    .hero-banner {
-        border-radius: 20px;
-        padding: 18px 16px;
-        margin-bottom: 14px;
-    }
-    .hero-title {
-        font-size: 1.32rem;
-    }
-    .hero-subtitle {
-        font-size: 0.82rem;
-    }
-    .hero-watermark {
-        font-size: 3.4rem;
-        bottom: -10px;
-        right: 4px;
-    }
-    .pill {
-        font-size: 0.68rem;
-        padding: 4px 10px;
-    }
-    .kpi-card {
-        border-radius: 18px;
-        padding: 14px 14px;
-    }
-    .kpi-label {
-        font-size: 0.62rem;
-    }
-    .kpi-value {
-        font-size: 1.22rem;
-    }
-    .kpi-delta {
-        font-size: 0.70rem;
-    }
-    .section-header {
-        font-size: 1.08rem;
-        margin: 14px 0 8px 0;
-    }
-    .bento-table-wrap {
-        border-radius: 18px;
-        padding: 6px 10px 10px 10px;
-        -webkit-overflow-scrolling: touch;
-    }
-    .bento-table {
-        font-size: 0.76rem;
-    }
-    .bento-table thead th {
-        padding: 10px 7px;
-        font-size: 0.60rem;
-    }
-    .bento-table tbody td {
-        padding: 9px 7px;
-    }
-    .avatar-sm {
-        width: 30px;
-        height: 30px;
-    }
-    .scout-card {
-        border-radius: 20px;
-        padding: 16px 16px;
-        font-size: 0.85rem;
-    }
-    .avatar-lg {
-        width: 52px;
-        height: 52px;
-    }
-    .stat-tile {
-        border-radius: 14px;
-        padding: 10px 8px;
-    }
-    .stat-tile-val {
-        font-size: 1.06rem;
-    }
-    .ruler-box {
-        border-radius: 14px;
-        padding: 12px 12px;
-    }
+    .hero-banner { padding: 16px; }
+    .hero-title { font-size: 1.22rem; }
+    .kpi-card { padding: 14px; }
+    .kpi-value { font-size: 1.15rem; }
+    .bento-table { font-size: 0.80rem; }
+    .bento-table thead th, .bento-table tbody td { padding: 10px 8px; }
+    .avatar-sm { width: 30px; height: 30px; }
 }
 </style>
 """
@@ -976,17 +844,17 @@ def build_quality_vs_synergy_chart(df: pd.DataFrame, top_n_names: list[str]) -> 
     fig.add_annotation(
         x=min(99.0, float(plot_df["quality_score"].max()) + 1.0),
         y=min(100.0, float(plot_df["synergy_score"].max()) + 1.5),
-        text="▲ İdeal Hedef Bölgesi",
+        text="İdeal Hedef Bölgesi",
         showarrow=False,
-        font=dict(size=12, color="#7C65C2"),
+        font=dict(size=12, color="#93C5FD"),
         xanchor="right",
     )
 
     fig.update_layout(
-        paper_bgcolor="#141923",
-        plot_bgcolor="#0E1118",
-        font=dict(color="#FFFFFF", family="Inter, sans-serif"),
-        height=460,
+        paper_bgcolor="#181C23",
+        plot_bgcolor="#111317",
+        font=dict(color="#F5F7FA", family="Inter, sans-serif"),
+        height=440,
         margin=dict(l=24, r=24, t=36, b=24),
         legend=dict(
             orientation="h",
@@ -999,13 +867,13 @@ def build_quality_vs_synergy_chart(df: pd.DataFrame, top_n_names: list[str]) -> 
         xaxis=dict(
             title="Bireysel Kalite Skoru (0-100)",
             range=[max(15.0, float(plot_df["quality_score"].min()) - 5.0), 103.0],
-            gridcolor="#222631",
+            gridcolor="#232833",
             zeroline=False,
         ),
         yaxis=dict(
             title="Çiftli Uyum Skoru (0-100)",
             range=[max(15.0, float(plot_df["synergy_score"].min()) - 5.0), 104.0],
-            gridcolor="#222631",
+            gridcolor="#232833",
             zeroline=False,
         ),
     )
@@ -1037,29 +905,29 @@ def build_player_radar_chart(player: pd.Series) -> go.Figure:
             r=values_closed,
             theta=categories_closed,
             fill="toself",
-            fillcolor="rgba(124, 101, 194, 0.28)",
-            line=dict(color="#7C65C2", width=2.6),
-            marker=dict(size=6, color="#0A66FF"),
+            fillcolor="rgba(59, 130, 246, 0.22)",
+            line=dict(color="#3B82F6", width=2.4),
+            marker=dict(size=5, color="#93C5FD"),
             name=str(player["name"]),
         )
     )
     fig.update_layout(
-        paper_bgcolor="#141923",
+        paper_bgcolor="#181C23",
         plot_bgcolor="rgba(0, 0, 0, 0)",
-        font=dict(color="#FFFFFF", family="Inter, sans-serif"),
+        font=dict(color="#F5F7FA", family="Inter, sans-serif"),
         polar=dict(
-            bgcolor="#0E1118",
+            bgcolor="#111317",
             radialaxis=dict(
                 visible=True,
                 range=[0, 100],
-                tickfont=dict(size=9, color="#8E8E93"),
-                gridcolor="#2A2A2E",
-                linecolor="#2A2A2E",
+                tickfont=dict(size=10, color="#A6AEBC"),
+                gridcolor="#282E3A",
+                linecolor="#282E3A",
             ),
             angularaxis=dict(
-                tickfont=dict(size=11, color="#FFFFFF"),
-                gridcolor="#2A2A2E",
-                linecolor="#2A2A2E",
+                tickfont=dict(size=11, color="#F5F7FA"),
+                gridcolor="#282E3A",
+                linecolor="#282E3A",
             ),
         ),
         showlegend=False,
@@ -1080,12 +948,12 @@ def build_comparison_radar_chart(compare_df: pd.DataFrame) -> go.Figure:
     ]
     categories_closed = categories + [categories[0]]
 
-    # Futuristic Athletic Bento paleti (Cobalt + Royal Indigo/Violet + Ice White + Coral)
+    # Erişilebilir, renk körlüğü dostu kıyaslama paleti
     palette = [
-        ("#0A66FF", "rgba(10, 102, 255, 0.18)"),
-        ("#7C65C2", "rgba(124, 101, 194, 0.20)"),
-        ("#E5E5EA", "rgba(229, 229, 234, 0.10)"),
-        ("#FF453A", "rgba(255, 69, 58, 0.14)"),
+        ("#3B82F6", "rgba(59, 130, 246, 0.16)"),
+        ("#34D399", "rgba(52, 211, 153, 0.14)"),
+        ("#FBBF24", "rgba(251, 191, 36, 0.12)"),
+        ("#F87171", "rgba(248, 113, 113, 0.12)"),
     ]
 
     fig = go.Figure()
@@ -1105,29 +973,29 @@ def build_comparison_radar_chart(compare_df: pd.DataFrame) -> go.Figure:
                 theta=categories_closed,
                 fill="toself",
                 fillcolor=fill,
-                line=dict(color=stroke, width=2.4),
+                line=dict(color=stroke, width=2.2),
                 marker=dict(size=5, color=stroke),
                 name=f"{row['name']} ({row['club']})",
             )
         )
 
     fig.update_layout(
-        paper_bgcolor="#141923",
+        paper_bgcolor="#181C23",
         plot_bgcolor="rgba(0, 0, 0, 0)",
-        font=dict(color="#FFFFFF", family="Inter, sans-serif"),
+        font=dict(color="#F5F7FA", family="Inter, sans-serif"),
         polar=dict(
-            bgcolor="#0E1118",
+            bgcolor="#111317",
             radialaxis=dict(
                 visible=True,
                 range=[0, 100],
-                tickfont=dict(size=9, color="#8E8E93"),
-                gridcolor="#2A2A2E",
-                linecolor="#2A2A2E",
+                tickfont=dict(size=10, color="#A6AEBC"),
+                gridcolor="#282E3A",
+                linecolor="#282E3A",
             ),
             angularaxis=dict(
-                tickfont=dict(size=11, color="#FFFFFF"),
-                gridcolor="#2A2A2E",
-                linecolor="#2A2A2E",
+                tickfont=dict(size=11, color="#F5F7FA"),
+                gridcolor="#282E3A",
+                linecolor="#282E3A",
             ),
         ),
         legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="center", x=0.5),
@@ -1226,36 +1094,22 @@ def main() -> None:
         )
 
         if partner_mode == "Gerçek Oyuncu Seç":
-            kp_search = st.text_input(
-                "Kilit Oyuncu Ara",
-                value="",
-                placeholder="Örn: Nico Paz, Arda Güler, Kerem...",
-            ).strip()
-
-            kp_candidates = strikers_base
-            if kp_search:
-                matched_kps = strikers_base[_matches_search(strikers_base, kp_search)]
-                if not matched_kps.empty:
-                    kp_candidates = matched_kps
-                else:
-                    st.warning(f"'{kp_search}' bulunamadı; tüm liste gösteriliyor.")
-
+            # Tek birleşik kutu: içine tıklayıp yazarken altta canlı öneri listesi açılır
             real_options = sorted(
-                [f"{r['name']} ({r['club']})" for _, r in kp_candidates.iterrows()]
+                [f"{r['name']} — {r['club']} ({r['league']})" for _, r in strikers_base.iterrows()]
             )
-            default_idx = 0
-            if not kp_search:
-                default_idx = next(
-                    (i for i, lbl in enumerate(real_options) if "N. Paz" in lbl or "A. Güler" in lbl),
-                    0,
-                )
+            default_idx = next(
+                (i for i, lbl in enumerate(real_options) if "N. Paz" in lbl or "A. Güler" in lbl),
+                0,
+            )
 
             chosen_real_label = st.selectbox(
-                "Seçilen Kilit Oyuncu",
+                "Kilit Oyuncu (Kutuya tıklayıp yazarak arayın)",
                 options=real_options,
                 index=default_idx,
+                help="Kutunun içine tıklayıp oyuncu veya kulüp adı yazabilirsiniz (örn. Paz, Güler, Ünder, Galatasaray); altta canlı öneriler çıkacaktır.",
             )
-            chosen_real_name = chosen_real_label.rsplit(" (", 1)[0]
+            chosen_real_name = chosen_real_label.split(" — ", 1)[0]
             kp_real_row = strikers_base[strikers_base["name"] == chosen_real_name].iloc[0]
 
             selected_profile = _infer_key_player_profile(kp_real_row)
@@ -1495,30 +1349,27 @@ def main() -> None:
     if search_query:
         filtered_df = filtered_df[_matches_search(filtered_df, search_query)].reset_index(drop=True)
 
-    # --- HERO BANNER ---
+    # --- HERO BANNER (Emoji olmadan temiz tipografik hiyerarşi) ---
     profile_info = KEY_PLAYER_PROFILES[selected_profile]
     partner_badge = (
-        f"🤝 Kilit Oyuncu: {html.escape(selected_kp_name)}"
+        f"Kilit Oyuncu: {html.escape(selected_kp_name)}"
         + (f" ({html.escape(selected_kp_club)})" if selected_kp_club else "")
         if selected_kp_name
-        else f"🎯 Profil: {html.escape(selected_profile)}"
+        else f"Profil: {html.escape(selected_profile)}"
     )
 
-    watermark_text = (selected_kp_name or "SYNERGY").split()[-1].upper()
     _render_html(
         f"""
         <div class="hero-banner">
-            <div class="hero-watermark">{html.escape(watermark_text)}</div>
             <div class="hero-top">
-                <h1 class="hero-title">STRIKER SYNERGY ENGINE</h1>
-                <span class="pill pill-green">● CANLI SCOUTING</span>
+                <h1 class="hero-title">Striker Synergy Engine</h1>
+                <span class="pill pill-green">{partner_badge}</span>
             </div>
             <div class="hero-subtitle">{html.escape(profile_info['short_desc'])}</div>
             <div class="pill-row">
-                <span class="pill">{partner_badge}</span>
-                <span class="pill pill-amber">ROL: {html.escape(selected_profile.upper())}</span>
-                <span class="pill pill-slate">KALİTE × 0.45 + UYUM × 0.55</span>
-                <span class="pill pill-slate">TRANSFERMARKT KASIM 2026</span>
+                <span class="pill">Rol: {html.escape(selected_profile)}</span>
+                <span class="pill pill-slate">Kalite × 0.45 + Uyum × 0.55</span>
+                <span class="pill pill-slate">Transfermarkt Kasım 2026</span>
             </div>
         </div>
         """
@@ -1569,328 +1420,304 @@ def main() -> None:
         """
     )
 
-    # --- EN UYUMLU FORVET ADAYLARI TABLOSU ---
-    st.markdown('<div class="section-header">🏆 En Uyumlu Forvet Adayları</div>', unsafe_allow_html=True)
-
-    ctrl1, ctrl2 = st.columns([2.2, 1.0])
-    with ctrl1:
-        sort_choice = st.selectbox(
-            "Sıralama Kriteri",
-            options=[
-                "Final Skor (Yüksek → Düşük)",
-                "Çiftli Uyum (Yüksek → Düşük)",
-                "Kalite Skoru (Yüksek → Düşük)",
-                "Transfermarkt (Düşük → Yüksek)",
-                "Transfermarkt (Yüksek → Düşük)",
-                "AI Tahmin (Düşük → Yüksek)",
-                "AI Tahmin (Yüksek → Düşük)",
-                "Yaş (Genç → Yaşlı)",
-            ],
-            index=0,
-        )
-    with ctrl2:
-        display_limit = st.selectbox(
-            "Gösterilecek Aday Sayısı",
-            options=["Top 5", "Top 10", "Top 25", "Top 50", "Tümü"],
-            index=1,
-        )
-
-    tm_col = "tm_market_value_eur" if "tm_market_value_eur" in filtered_df.columns else "market_value_eur"
-    # Sıralama öncesi sayısal tip garantisi
-    for _num_c in ["final_score", "synergy_score", "quality_score", "market_value_eur", "age", tm_col]:
-        if _num_c in filtered_df.columns:
-            filtered_df[_num_c] = pd.to_numeric(filtered_df[_num_c], errors="coerce")
-
-    sort_map = {
-        "Final Skor (Yüksek → Düşük)": ("final_score", False),
-        "Çiftli Uyum (Yüksek → Düşük)": ("synergy_score", False),
-        "Kalite Skoru (Yüksek → Düşük)": ("quality_score", False),
-        "Transfermarkt (Düşük → Yüksek)": (tm_col, True),
-        "Transfermarkt (Yüksek → Düşük)": (tm_col, False),
-        "AI Tahmin (Düşük → Yüksek)": ("market_value_eur", True),
-        "AI Tahmin (Yüksek → Düşük)": ("market_value_eur", False),
-        "Yaş (Genç → Yaşlı)": ("age", True),
-    }
-    sort_col, sort_asc = sort_map[sort_choice]
-    sorted_filtered_df = filtered_df.sort_values(
-        by=[sort_col, "final_score"], ascending=[sort_asc, False], na_position="last"
-    ).reset_index(drop=True)
-
-    limit_map = {"Top 5": 5, "Top 10": 10, "Top 25": 25, "Top 50": 50, "Tümü": len(sorted_filtered_df)}
-    n_rows = min(limit_map[display_limit], len(sorted_filtered_df))
-    top_df = sorted_filtered_df.head(n_rows).copy()
-    top5_names = filtered_df.head(5)["name"].tolist()
-
-    st.caption(
-        "ℹ️ Sıralamak için yukarıdaki 'Sıralama Kriteri' menüsünü kullanın · Transfermarkt: Kasım 2026 güncel değer · AI Tahmin: Performans + yaş + lig adil değer tahmini."
+    # --- ANA EKRAN 3 SADE SEKME (Göz yormayan düzenli yapı) ---
+    main_tab_list, main_tab_scout, main_tab_compare = st.tabs(
+        ["Aday Listesi", "Scout Raporu & Harita", "Kıyaslama & İndir"]
     )
 
-    # Koyu glassmorphic bento tablo (blur efektli)
-    def _fmt_price(val: object) -> str:
-        if pd.isna(val) or float(val) <= 0:
-            return "—"
-        v = float(val)
-        if v >= 1_000_000:
-            return f"€{v / 1_000_000:.1f}M"
-        return f"€{int(round(v / 1_000))}K"
+    with main_tab_list:
+        ctrl1, ctrl2 = st.columns([2.2, 1.0])
+        with ctrl1:
+            sort_choice = st.selectbox(
+                "Sıralama Kriteri",
+                options=[
+                    "Final Skor (Yüksek → Düşük)",
+                    "Çiftli Uyum (Yüksek → Düşük)",
+                    "Kalite Skoru (Yüksek → Düşük)",
+                    "Transfermarkt (Düşük → Yüksek)",
+                    "Transfermarkt (Yüksek → Düşük)",
+                    "AI Tahmin (Düşük → Yüksek)",
+                    "AI Tahmin (Yüksek → Düşük)",
+                    "Yaş (Genç → Yaşlı)",
+                ],
+                index=0,
+            )
+        with ctrl2:
+            display_limit = st.selectbox(
+                "Gösterilecek Aday",
+                options=["Top 5", "Top 10", "Top 25", "Top 50", "Tümü"],
+                index=1,
+            )
 
-    rows_html = []
-    for rank, (_, r) in enumerate(top_df.iterrows(), start=1):
-        tm_str = _fmt_price(r.get("tm_market_value_eur"))
-        ai_str = _fmt_price(r.get("market_value_eur"))
-        q_sc = float(r["quality_score"])
-        s_sc = float(r["synergy_score"])
-        f_sc = float(r["final_score"])
-        risk_lbl = str(r["risk_level"])
-        risk_cls = "risk-low" if risk_lbl == "Düşük" else ("risk-mid" if risk_lbl == "Orta" else "risk-high")
+        tm_col = "tm_market_value_eur" if "tm_market_value_eur" in filtered_df.columns else "market_value_eur"
+        for _num_c in ["final_score", "synergy_score", "quality_score", "market_value_eur", "age", tm_col]:
+            if _num_c in filtered_df.columns:
+                filtered_df[_num_c] = pd.to_numeric(filtered_df[_num_c], errors="coerce")
 
-        p_photo = str(r.get("photo_url", "") or "")
-        p_img = (
-            f'<img src="{html.escape(p_photo)}" class="avatar-sm" onerror="this.style.display=\'none\'">'
-            if p_photo
-            else ""
-        )
-        rows_html.append(
-            f"""
-            <tr>
-                <td class="tbl-rank">{rank:02d}</td>
-                <td>
-                    <div class="tbl-player-cell">
-                        {p_img}
-                        <div>
-                            <span class="tbl-player">{html.escape(str(r['name']))}</span>
-                            <span class="tbl-sub">{html.escape(str(r['club']))} · {html.escape(str(r['league']))}</span>
+        sort_map = {
+            "Final Skor (Yüksek → Düşük)": ("final_score", False),
+            "Çiftli Uyum (Yüksek → Düşük)": ("synergy_score", False),
+            "Kalite Skoru (Yüksek → Düşük)": ("quality_score", False),
+            "Transfermarkt (Düşük → Yüksek)": (tm_col, True),
+            "Transfermarkt (Yüksek → Düşük)": (tm_col, False),
+            "AI Tahmin (Düşük → Yüksek)": ("market_value_eur", True),
+            "AI Tahmin (Yüksek → Düşük)": ("market_value_eur", False),
+            "Yaş (Genç → Yaşlı)": ("age", True),
+        }
+        sort_col, sort_asc = sort_map[sort_choice]
+        sorted_filtered_df = filtered_df.sort_values(
+            by=[sort_col, "final_score"], ascending=[sort_asc, False], na_position="last"
+        ).reset_index(drop=True)
+
+        limit_map = {"Top 5": 5, "Top 10": 10, "Top 25": 25, "Top 50": 50, "Tümü": len(sorted_filtered_df)}
+        n_rows = min(limit_map[display_limit], len(sorted_filtered_df))
+        top_df = sorted_filtered_df.head(n_rows).copy()
+        top5_names = filtered_df.head(5)["name"].tolist()
+
+        def _fmt_price(val: object) -> str:
+            if pd.isna(val) or float(val) <= 0:
+                return "—"
+            v = float(val)
+            if v >= 1_000_000:
+                return f"€{v / 1_000_000:.1f}M"
+            return f"€{int(round(v / 1_000))}K"
+
+        rows_html = []
+        for rank, (_, r) in enumerate(top_df.iterrows(), start=1):
+            tm_str = _fmt_price(r.get("tm_market_value_eur"))
+            ai_str = _fmt_price(r.get("market_value_eur"))
+            q_sc = float(r["quality_score"])
+            s_sc = float(r["synergy_score"])
+            f_sc = float(r["final_score"])
+            risk_lbl = str(r["risk_level"])
+            risk_cls = "risk-low" if risk_lbl == "Düşük" else ("risk-mid" if risk_lbl == "Orta" else "risk-high")
+
+            p_photo = str(r.get("photo_url", "") or "")
+            p_img = (
+                f'<img src="{html.escape(p_photo)}" class="avatar-sm" onerror="this.style.display=\'none\'">'
+                if p_photo
+                else ""
+            )
+            rows_html.append(
+                f"""
+                <tr>
+                    <td class="tbl-rank">{rank:02d}</td>
+                    <td>
+                        <div class="tbl-player-cell">
+                            {p_img}
+                            <div>
+                                <span class="tbl-player">{html.escape(str(r['name']))}</span>
+                                <span class="tbl-sub">{html.escape(str(r['club']))} · {html.escape(str(r['league']))}</span>
+                            </div>
                         </div>
-                    </div>
-                </td>
-                <td class="tbl-num">{int(r['age'])}</td>
-                <td class="tbl-muted">{html.escape(str(r['striker_archetype']))}</td>
-                <td class="tbl-num">{tm_str}</td>
-                <td class="tbl-muted">{ai_str}</td>
-                <td>
-                    <div class="mini-bar-wrap">
-                        <span class="tbl-num">{q_sc:.1f}</span>
-                        <div class="mini-bar-track"><div class="mini-bar-fill cobalt" style="width:{min(100, q_sc):.1f}%;"></div></div>
-                    </div>
-                </td>
-                <td>
-                    <div class="mini-bar-wrap">
-                        <span class="tbl-num">{s_sc:.1f}</span>
-                        <div class="mini-bar-track"><div class="mini-bar-fill" style="width:{min(100, s_sc):.1f}%;"></div></div>
-                    </div>
-                </td>
-                <td><span class="final-badge">{f_sc:.1f}</span></td>
-                <td><span class="risk-pill {risk_cls}">{html.escape(risk_lbl)}</span></td>
-            </tr>
-            """
-        )
+                    </td>
+                    <td class="tbl-num">{int(r['age'])}</td>
+                    <td class="tbl-muted">{html.escape(str(r['striker_archetype']))}</td>
+                    <td class="tbl-num">{tm_str}</td>
+                    <td class="tbl-muted">{ai_str}</td>
+                    <td class="tbl-num">{q_sc:.1f}</td>
+                    <td class="tbl-num">{s_sc:.1f}</td>
+                    <td><span class="final-badge">{f_sc:.1f}</span></td>
+                    <td><span class="risk-pill {risk_cls}">{html.escape(risk_lbl)}</span></td>
+                </tr>
+                """
+            )
 
-    _render_html(
-        f"""
-        <div class="bento-table-wrap">
-            <table class="bento-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Oyuncu / Kulüp</th>
-                        <th>Yaş</th>
-                        <th>Rol</th>
-                        <th>Transfermarkt</th>
-                        <th>AI Tahmin</th>
-                        <th>Kalite</th>
-                        <th>Çiftli Uyum</th>
-                        <th>Final</th>
-                        <th>Risk</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {''.join(rows_html)}
-                </tbody>
-            </table>
-        </div>
-        """
-    )
-
-    # --- KALİTE VS. UYUM KARŞILAŞTIRMA GRAFİĞİ ---
-    st.markdown('<div class="section-header">📊 Bireysel Kalite vs. Çiftli Uyum Haritası</div>', unsafe_allow_html=True)
-    scatter_fig = build_quality_vs_synergy_chart(filtered_df, top5_names)
-    st.plotly_chart(scatter_fig, use_container_width=True, config={"displayModeBar": False})
-
-    # --- SEÇİLEN OYUNCU İÇİN OTOMATİK SCOUT ÖZETİ KARTI ---
-    st.markdown('<div class="section-header">📝 Otomatik Scout Özeti &amp; Performans Profili</div>', unsafe_allow_html=True)
-
-    candidate_names = sorted_filtered_df["name"].tolist()
-    selected_player_name = st.selectbox(
-        "Detaylı scout raporu için aday seçin:",
-        options=candidate_names,
-        index=0,
-    )
-    selected_player = sorted_filtered_df[sorted_filtered_df["name"] == selected_player_name].iloc[0]
-
-    left_col, right_col = st.columns([1.3, 1.0])
-
-    with left_col:
-        report_md = generate_scout_report(
-            player=selected_player,
-            key_player_profile=selected_profile,
-            key_player_name=selected_kp_name,
-        )
-        sel_photo = str(selected_player.get("photo_url", "") or "")
-        sel_img_html = (
-            f'<img src="{html.escape(sel_photo)}" class="avatar-lg" onerror="this.style.display=\'none\'">'
-            if sel_photo
-            else ""
-        )
-        sel_pos = str(selected_player.get("position_tr", "Santrfor") or "Santrfor")
-        header_block = (
-            f'<div class="scout-head">{sel_img_html}'
-            f'<div><div class="tbl-player" style="font-size:1.25rem;">{html.escape(str(selected_player["name"]))}</div>'
-            f'<div class="tbl-sub" style="font-size:0.82rem;">{html.escape(str(selected_player["club"]))} · {html.escape(str(selected_player["league"]))} · {html.escape(sel_pos)}</div>'
-            f'</div></div>'
-        )
-        st.markdown(f'<div class="scout-card">{header_block}\n\n{report_md}\n\n</div>', unsafe_allow_html=True)
-
-    with right_col:
-        radar_fig = build_player_radar_chart(selected_player)
-        st.plotly_chart(radar_fig, use_container_width=True, config={"displayModeBar": False})
-
-        # Yatay tick-mark ilerleme cetveli (Final Skor + Çiftli Uyum)
-        final_pct = min(100.0, max(0.0, float(selected_player["final_score"])))
-        synergy_pct = min(100.0, max(0.0, float(selected_player["synergy_score"])))
         _render_html(
             f"""
-            <div class="ruler-box">
-                <div class="ruler-top">
-                    <span class="ruler-label">FINAL SYNERGY INDEX</span>
-                    <span class="ruler-val">{final_pct:.1f} / 100</span>
-                </div>
-                <div class="ruler-track">
-                    <div class="ruler-fill" style="width: {final_pct:.1f}%;"></div>
-                </div>
-                <div class="ruler-top" style="margin-top: 10px;">
-                    <span class="ruler-label">TACTICAL FIT RULER</span>
-                    <span class="ruler-val">{synergy_pct:.1f} / 100</span>
-                </div>
-                <div class="ruler-track">
-                    <div class="ruler-fill" style="width: {synergy_pct:.1f}%;"></div>
-                </div>
-            </div>
-            <div class="stat-grid">
-                <div class="stat-tile">
-                    <div class="stat-tile-label">npxG / 90</div>
-                    <div class="stat-tile-val green">{selected_player['npxg_p90']:.2f}</div>
-                </div>
-                <div class="stat-tile">
-                    <div class="stat-tile-label">xA / 90</div>
-                    <div class="stat-tile-val">{selected_player['xa_p90']:.2f}</div>
-                </div>
-                <div class="stat-tile">
-                    <div class="stat-tile-label">Hız Skoru</div>
-                    <div class="stat-tile-val">{selected_player['speed_score']:.0f}/100</div>
-                </div>
-                <div class="stat-tile">
-                    <div class="stat-tile-label">Hava Topu %</div>
-                    <div class="stat-tile-val">%{selected_player['aerial_duels_won_pct']:.0f}</div>
-                </div>
-                <div class="stat-tile">
-                    <div class="stat-tile-label">İleri Pas / 90</div>
-                    <div class="stat-tile-val">{selected_player['progressive_passes_p90']:.1f}</div>
-                </div>
-                <div class="stat-tile">
-                    <div class="stat-tile-label">Sakatlık (2Y)</div>
-                    <div class="stat-tile-val amber">{int(selected_player['days_injured_last_2y'])} gün</div>
-                </div>
+            <div class="bento-table-wrap">
+                <table class="bento-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Oyuncu / Kulüp</th>
+                            <th>Yaş</th>
+                            <th>Rol</th>
+                            <th>Transfermarkt</th>
+                            <th>AI Tahmin</th>
+                            <th>Kalite</th>
+                            <th>Uyum</th>
+                            <th>Final</th>
+                            <th>Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {''.join(rows_html)}
+                    </tbody>
+                </table>
             </div>
             """
         )
 
-    # --- YAN YANA KIYASLAMA & MENAJER / KULÜP SUNUM ÇIKTISI ---
-    st.markdown(
-        '<div class="section-header">⚖️ Yan Yana Aday Kıyaslama &amp; Sunum Dışa Aktarma</div>',
-        unsafe_allow_html=True,
-    )
+    candidate_names = sorted_filtered_df["name"].tolist()
 
-    default_compare = candidate_names[: min(3, len(candidate_names))]
-    compare_names = st.multiselect(
-        "Yan yana kıyaslamak ve sunum raporuna almak istediğiniz adayları seçin (2–4 oyuncu önerilir):",
-        options=candidate_names,
-        default=default_compare,
-    )
+    with main_tab_scout:
+        selected_player_name = st.selectbox(
+            "Detaylı scout raporu için aday seçin",
+            options=candidate_names,
+            index=0,
+        )
+        selected_player = sorted_filtered_df[sorted_filtered_df["name"] == selected_player_name].iloc[0]
 
-    if len(compare_names) >= 2:
-        compare_df = sorted_filtered_df[sorted_filtered_df["name"].isin(compare_names)].copy()
-        # Kullanıcının seçtiği sırayı koru
-        compare_df["_ord"] = compare_df["name"].apply(lambda n: compare_names.index(n))
-        compare_df = compare_df.sort_values("_ord").drop(columns=["_ord"]).reset_index(drop=True)
+        left_col, right_col = st.columns([1.3, 1.0])
 
-        cmp_left, cmp_right = st.columns([1.05, 1.35])
-        with cmp_left:
-            cmp_radar = build_comparison_radar_chart(compare_df)
-            st.plotly_chart(cmp_radar, use_container_width=True, config={"displayModeBar": False})
-
-        with cmp_right:
-            # Yan yana kıyaslama tablosunu da koyu glassmorphic bento tablo olarak render et
-            metric_rows = [
-                ("Kulüp", lambda r: html.escape(str(r["club"]))),
-                ("Yaş", lambda r: str(int(r["age"]))),
-                ("Transfermarkt", lambda r: f"€{float(r['tm_market_value_eur'])/1e6:.1f}M" if pd.notna(r.get("tm_market_value_eur")) and float(r.get("tm_market_value_eur") or 0) > 0 else "—"),
-                ("AI Tahmin", lambda r: f"€{float(r['market_value_eur'])/1e6:.1f}M"),
-                ("Kalite Skoru", lambda r: f"{float(r['quality_score']):.1f}"),
-                ("Çiftli Uyum", lambda r: f"{float(r['synergy_score']):.1f}"),
-                ("Final Skor", lambda r: f'<span class="final-badge">{float(r["final_score"]):.1f}</span>'),
-                ("npxG / 90", lambda r: f"{float(r['npxg_p90']):.2f}"),
-                ("xA / 90", lambda r: f"{float(r['xa_p90']):.2f}"),
-                ("Hava Topu %", lambda r: f"%{float(r['aerial_duels_won_pct']):.0f}"),
-                ("Hız Skoru", lambda r: f"{float(r['speed_score']):.0f}/100"),
-                ("Risk", lambda r: html.escape(str(r["risk_level"]))),
-            ]
-            th_cells = "".join(
-                f"<th>{html.escape(str(r['name']))}</th>" for _, r in compare_df.iterrows()
+        with left_col:
+            report_md = generate_scout_report(
+                player=selected_player,
+                key_player_profile=selected_profile,
+                key_player_name=selected_kp_name,
             )
-            body_rows = []
-            for label, fn in metric_rows:
-                tds = "".join(f'<td class="tbl-num">{fn(r)}</td>' for _, r in compare_df.iterrows())
-                body_rows.append(f'<tr><td class="tbl-muted" style="font-weight:600;">{label}</td>{tds}</tr>')
+            sel_photo = str(selected_player.get("photo_url", "") or "")
+            sel_img_html = (
+                f'<img src="{html.escape(sel_photo)}" class="avatar-lg" onerror="this.style.display=\'none\'">'
+                if sel_photo
+                else ""
+            )
+            sel_pos = str(selected_player.get("position_tr", "Santrfor") or "Santrfor")
+            header_block = (
+                f'<div class="scout-head">{sel_img_html}'
+                f'<div><div class="tbl-player" style="font-size:1.15rem;">{html.escape(str(selected_player["name"]))}</div>'
+                f'<div class="tbl-sub" style="font-size:0.80rem;">{html.escape(str(selected_player["club"]))} · {html.escape(str(selected_player["league"]))} · {html.escape(sel_pos)}</div>'
+                f'</div></div>'
+            )
+            st.markdown(f'<div class="scout-card">{header_block}\n\n{report_md}\n\n</div>', unsafe_allow_html=True)
 
+        with right_col:
+            radar_fig = build_player_radar_chart(selected_player)
+            st.plotly_chart(radar_fig, use_container_width=True, config={"displayModeBar": False})
+
+            final_pct = min(100.0, max(0.0, float(selected_player["final_score"])))
+            synergy_pct = min(100.0, max(0.0, float(selected_player["synergy_score"])))
             _render_html(
                 f"""
-                <div class="bento-table-wrap" style="margin-top:0;">
-                    <table class="bento-table">
-                        <thead><tr><th>Metrik</th>{th_cells}</tr></thead>
-                        <tbody>{''.join(body_rows)}</tbody>
-                    </table>
+                <div class="ruler-box">
+                    <div class="ruler-top">
+                        <span class="ruler-label">Final Skor</span>
+                        <span class="ruler-val">{final_pct:.1f} / 100</span>
+                    </div>
+                    <div class="ruler-track">
+                        <div class="ruler-fill" style="width: {final_pct:.1f}%;"></div>
+                    </div>
+                    <div class="ruler-top" style="margin-top: 8px;">
+                        <span class="ruler-label">Çiftli Uyum</span>
+                        <span class="ruler-val">{synergy_pct:.1f} / 100</span>
+                    </div>
+                    <div class="ruler-track">
+                        <div class="ruler-fill" style="width: {synergy_pct:.1f}%;"></div>
+                    </div>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">npxG / 90</div>
+                        <div class="stat-tile-val green">{selected_player['npxg_p90']:.2f}</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">xA / 90</div>
+                        <div class="stat-tile-val">{selected_player['xa_p90']:.2f}</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">Hız Skoru</div>
+                        <div class="stat-tile-val">{selected_player['speed_score']:.0f}</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">Hava Topu</div>
+                        <div class="stat-tile-val">%{selected_player['aerial_duels_won_pct']:.0f}</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">İleri Pas</div>
+                        <div class="stat-tile-val">{selected_player['progressive_passes_p90']:.1f}</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">Sakatlık (2Y)</div>
+                        <div class="stat-tile-val amber">{int(selected_player['days_injured_last_2y'])}g</div>
+                    </div>
                 </div>
                 """
             )
-    else:
-        compare_df = sorted_filtered_df.head(min(5, len(sorted_filtered_df))).copy()
-        st.info("Yan yana radar ve tablo kıyaslaması için yukarıdan en az 2 aday seçin.")
 
-    # Dışa aktarma butonları (Excel/CSV + Yazdırılabilir PDF/HTML Scout Sunumu)
-    exp_col1, exp_col2 = st.columns(2)
-    safe_partner_slug = (selected_kp_name or selected_profile).lower().replace(" ", "_")[:24]
+        st.markdown('<div class="section-header" style="margin-top:18px;">Kalite vs. Uyum Dağılım Haritası</div>', unsafe_allow_html=True)
+        scatter_fig = build_quality_vs_synergy_chart(filtered_df, top5_names)
+        st.plotly_chart(scatter_fig, use_container_width=True, config={"displayModeBar": False})
 
-    with exp_col1:
-        csv_bytes = build_shortlist_csv_bytes(sorted_filtered_df)
-        st.download_button(
-            label=f"📥 Tüm Filtrelenen Havuzu Excel / CSV İndir ({len(sorted_filtered_df)} Oyuncu)",
-            data=csv_bytes,
-            file_name=f"scouting_kisa_liste_{safe_partner_slug}.csv",
-            mime="text/csv",
+    with main_tab_compare:
+        default_compare = candidate_names[: min(3, len(candidate_names))]
+        compare_names = st.multiselect(
+            "Yan yana kıyaslamak istediğiniz adayları seçin (2–4 oyuncu)",
+            options=candidate_names,
+            default=default_compare,
         )
 
-    with exp_col2:
-        brief_html = build_executive_scout_brief_html(
-            selected_df=compare_df,
-            key_player_profile=selected_profile,
-            key_player_name=selected_kp_name,
-        )
-        st.download_button(
-            label=f"📄 Yönetici / Menajer Sunum Raporu İndir ({len(compare_df)} Aday · HTML→PDF)",
-            data=brief_html,
-            file_name=f"scout_sunum_raporu_{safe_partner_slug}.html",
-            mime="text/html",
-        )
+        if len(compare_names) >= 2:
+            compare_df = sorted_filtered_df[sorted_filtered_df["name"].isin(compare_names)].copy()
+            compare_df["_ord"] = compare_df["name"].apply(lambda n: compare_names.index(n))
+            compare_df = compare_df.sort_values("_ord").drop(columns=["_ord"]).reset_index(drop=True)
+
+            cmp_left, cmp_right = st.columns([1.0, 1.35])
+            with cmp_left:
+                cmp_radar = build_comparison_radar_chart(compare_df)
+                st.plotly_chart(cmp_radar, use_container_width=True, config={"displayModeBar": False})
+
+            with cmp_right:
+                metric_rows = [
+                    ("Kulüp", lambda r: html.escape(str(r["club"]))),
+                    ("Yaş", lambda r: str(int(r["age"]))),
+                    ("Transfermarkt", lambda r: _fmt_price(r.get("tm_market_value_eur"))),
+                    ("AI Tahmin", lambda r: _fmt_price(r.get("market_value_eur"))),
+                    ("Kalite", lambda r: f"{float(r['quality_score']):.1f}"),
+                    ("Uyum", lambda r: f"{float(r['synergy_score']):.1f}"),
+                    ("Final", lambda r: f'<span class="final-badge">{float(r["final_score"]):.1f}</span>'),
+                    ("npxG / 90", lambda r: f"{float(r['npxg_p90']):.2f}"),
+                    ("xA / 90", lambda r: f"{float(r['xa_p90']):.2f}"),
+                    ("Hava %", lambda r: f"%{float(r['aerial_duels_won_pct']):.0f}"),
+                    ("Hız", lambda r: f"{float(r['speed_score']):.0f}"),
+                    ("Risk", lambda r: html.escape(str(r["risk_level"]))),
+                ]
+                th_cells = "".join(
+                    f"<th>{html.escape(str(r['name']))}</th>" for _, r in compare_df.iterrows()
+                )
+                body_rows = []
+                for label, fn in metric_rows:
+                    tds = "".join(f'<td class="tbl-num">{fn(r)}</td>' for _, r in compare_df.iterrows())
+                    body_rows.append(f'<tr><td class="tbl-muted" style="font-weight:500;">{label}</td>{tds}</tr>')
+
+                _render_html(
+                    f"""
+                    <div class="bento-table-wrap" style="margin-top:0;">
+                        <table class="bento-table">
+                            <thead><tr><th>Metrik</th>{th_cells}</tr></thead>
+                            <tbody>{''.join(body_rows)}</tbody>
+                        </table>
+                    </div>
+                    """
+                )
+        else:
+            compare_df = sorted_filtered_df.head(min(5, len(sorted_filtered_df))).copy()
+            st.info("Kıyaslama için en az 2 aday seçin.")
+
+        exp_col1, exp_col2 = st.columns(2)
+        safe_partner_slug = (selected_kp_name or selected_profile).lower().replace(" ", "_")[:24]
+
+        with exp_col1:
+            csv_bytes = build_shortlist_csv_bytes(sorted_filtered_df)
+            st.download_button(
+                label=f"Excel / CSV Kısa Liste İndir ({len(sorted_filtered_df)} Oyuncu)",
+                data=csv_bytes,
+                file_name=f"scouting_kisa_liste_{safe_partner_slug}.csv",
+                mime="text/csv",
+            )
+
+        with exp_col2:
+            brief_html = build_executive_scout_brief_html(
+                selected_df=compare_df,
+                key_player_profile=selected_profile,
+                key_player_name=selected_kp_name,
+            )
+            st.download_button(
+                label=f"Yönetici Sunum Raporu İndir ({len(compare_df)} Aday · HTML→PDF)",
+                data=brief_html,
+                file_name=f"scout_sunum_raporu_{safe_partner_slug}.html",
+                mime="text/html",
+            )
 
 
 if __name__ == "__main__":

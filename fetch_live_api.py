@@ -72,16 +72,17 @@ def load_api_key_from_env() -> Tuple[str, bool]:
         except Exception:
             pass
 
-    # Streamlit Cloud Secrets desteği
+    # Streamlit Cloud Secrets desteği (sadece .env'de anahtar yoksa kontrol et ki yerelde uyarı basmasın)
     secret_key = ""
     secret_rapid = ""
-    try:
-        import streamlit as st
-        if hasattr(st, "secrets") and "API_FOOTBALL_KEY" in st.secrets:
-            secret_key = str(st.secrets["API_FOOTBALL_KEY"]).strip()
-            secret_rapid = str(st.secrets.get("API_FOOTBALL_USE_RAPIDAPI", "false")).strip()
-    except Exception:
-        pass
+    if not file_vals.get("API_FOOTBALL_KEY"):
+        try:
+            import streamlit as st
+            if hasattr(st, "secrets") and "API_FOOTBALL_KEY" in st.secrets:
+                secret_key = str(st.secrets["API_FOOTBALL_KEY"]).strip()
+                secret_rapid = str(st.secrets.get("API_FOOTBALL_USE_RAPIDAPI", "false")).strip()
+        except Exception:
+            pass
 
     api_key = file_vals.get("API_FOOTBALL_KEY") or secret_key or os.getenv("API_FOOTBALL_KEY", "").strip()
     rapid_raw = file_vals.get("API_FOOTBALL_USE_RAPIDAPI") or secret_rapid or os.getenv("API_FOOTBALL_USE_RAPIDAPI", "false")
